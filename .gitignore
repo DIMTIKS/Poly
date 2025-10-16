@@ -1,0 +1,9 @@
+node_modules
+.dist
+/dist
+.env
+config/.secrets
+coverage
+.DS_Store
+npm-debug.log*
+tests/*.js

@@ -1,0 +1,73 @@
+env:
+  network: polygon
+  chain_id: 137
+  clob_host: "https://clob.polymarket.com"
+  gamma_host: "https://gamma-api.polymarket.com"
+  ws_clob: "wss://ws-subscriptions-clob.polymarket.com"
+  ws_rtds: "wss://ws-live-data.polymarket.com"
+
+wallet:
+  signer_type: "EOA"
+  proxy_funder: ""
+  safe_address: ""
+  api_key_creds_file: ".secrets/clob_api_creds.json"
+
+security:
+  key_vault_file: ".secrets/key.enc"
+  key_vault_kdf_salt_file: ".secrets/salt.bin"
+
+entry:
+  price_min: 0.61
+  price_max: 0.75
+
+pair_cap:
+  early: 0.97
+  mid: 0.98
+  late: 0.99
+
+inventory:
+  max_unpaired: 20
+  max_age: "10m"
+
+handover:
+  soft_window:
+    start_min: 15
+    end_min: 10
+  hard_window:
+    start_min: 10
+    end_min: 5
+
+final:
+  max_loss_per_pair: 0.005
+  max_loss_total: 15
+
+merge:
+  min_batch_pairs: 25
+
+sizing:
+  order_size_shares: 3
+  max_pairs_active: 30
+  max_usdc_in_market: 120
+
+liquidity:
+  depth_min_usdc_l1_l2: 50
+  slippage_max_levels: 2
+
+universe:
+  tags_include: []
+  closed: false
+  limit: 100
+  order: "id"
+  ascending: false
+
+gas:
+  priority_strategy: "median"
+  max_gwei: 80
+  bump_on_retry: true
+
+budget:
+  hourly_usdc_cap: 200
+
+ops:
+  health_port: 8080
+  log_level: "info"
